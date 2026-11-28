@@ -1,4 +1,4 @@
-# Cognifyz Restaurant Ratings Analysis
+# Cognifyz Data Analysis Internship (Levels 1-3)
 
 Reproducible analysis for all four Level 1 tasks, all four Level 2 tasks, and all three Level 3 tasks of the Cognifyz Data Analysis Internship.
 
