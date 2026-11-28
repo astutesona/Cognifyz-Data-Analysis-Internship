@@ -10,6 +10,14 @@ Duplicate rows: 0
 Rated restaurants: 7,403
 Unrated restaurants (rating 0): 2,148
 
+LEVEL 1
+Top cuisines: North Indian (3,960; 41.46%), Chinese (2,733; 28.61%), Fast Food (1,986; 20.79%).
+Most restaurants: New Delhi (5,473).
+Highest raw city average rating: Inner City (4.90; 2 rated restaurants).
+Highest city average among cities with 10+ rated restaurants: London (4.535; 20 rated restaurants).
+Most common price range: 1 (4,444; 46.53%).
+Online delivery: 2,451 restaurants (25.66%); rated-only averages: Yes 3.38, No 3.47.
+
 LEVEL 2
 Most common rated aggregate-rating range: 3-4
 Average votes per restaurant: 156.91
