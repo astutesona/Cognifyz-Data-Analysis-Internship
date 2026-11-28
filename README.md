@@ -1,63 +1,65 @@
-# Cognifyz Data Analysis Internship
+# Cognifyz Restaurant Ratings Analysis
 
-## Project Overview
-Exploratory Data Analysis of a Zomato restaurant dataset using Python as part of the Cognifyz Data Analysis Internship.
+Reproducible analysis for all four Level 2 tasks and all three Level 3 tasks of the Cognifyz Data Analysis Internship.
 
-## Dataset
-- 9,551 records
-- 21 columns
-- 9 missing values
-- 0 duplicate rows
+## Dataset setup
 
-## Technologies Used
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
+The source CSV is intentionally not tracked in Git. Place the supplied file at `dataset/Dataset.csv` (the `dataset/` folder is Git-ignored), or pass another CSV path as the first argument to either script. The dataset used for the checked-in results has 9,551 restaurant records and 21 columns.
 
-## Analysis
+## Run the analyses
 
-### Level 1
-- Dataset exploration and cleaning
-- Restaurant ratings
-- Cuisine and location analysis
-- Price range analysis
-- Online delivery and table booking
+Install the requirements:
 
-### Level 2
-- Rating distribution
-- Cuisine combinations
-- Geographic distribution
-- Restaurant chain analysis
+```powershell
+python -m pip install -r requirements.txt
+```
 
-### Level 3
-- Rating category analysis
-- Votes and ratings
-- Price range vs. online delivery
-- Price range vs. table booking
+From the repository root, run either script:
 
-## Key Findings
-- New Delhi has the highest number of restaurants.
-- North Indian is among the most popular cuisines.
-- Average rating of rated restaurants: 3.44.
-- Online delivery availability: 25.66%.
-- Table booking availability: 12.12%.
+```powershell
+python Level_2\Level_2_Analysis.py
+python Level_3\Level_3_Analysis.py
+```
 
-## Visualizations
-20 charts are available in the charts folder.
+To use a CSV at another location:
 
-## Limitations
-- No written customer reviews are available; sentiment analysis uses Rating text categories.
-- Zero ratings are treated as unrated.
-- Average cost includes multiple currencies.
+```powershell
+python Level_2\Level_2_Analysis.py "C:\path\to\Dataset.csv"
+python Level_3\Level_3_Analysis.py "C:\path\to\Dataset.csv"
+```
 
-## Installation
-Install dependencies using:
+The corresponding Jupyter notebooks can also be opened and run:
 
-pip install -r requirements.txt
+- [Level 2 notebook](Level_2/Level_2_Analysis.ipynb)
+- [Level 3 notebook](Level_3/Level_3_Analysis.ipynb)
 
-## Internship
-Organization: Cognifyz Technologies
-Domain: Data Analysis
+## Level 2 tasks
+
+1. Aggregate-rating distribution, most common rating range, and average votes.
+2. Common cuisine combinations and ratings; comparisons use a minimum-support threshold.
+3. Restaurant coordinate-density plot and city concentration.
+4. Repeated-name restaurant groups, ratings, location counts, and votes.
+
+Results: [Level 2 report](Level_2/results_summary.md). Charts are generated under `charts/level_2/`.
+
+## Level 3 tasks
+
+1. Review text keywords and length/rating relationship, if actual review text is present.
+2. Highest and lowest vote counts and the votes/rating relationship.
+3. Online-delivery and table-booking availability by price range.
+
+Results: [Level 3 report](Level_3/results_summary.md). Charts are generated under `charts/level_3/`.
+
+## Data limitations and interpretation
+
+- The supplied CSV contains no written review/comment column. `Rating text` is a category (for example, Average or Excellent), not a customer review, so Level 3 Task 1's keyword and review-length analyses cannot be calculated from this source. The report states this explicitly rather than substituting category labels for review text.
+- An aggregate rating of zero means “Not rated” and is excluded from rated-only averages and correlations.
+- 497 records have coordinates `(0, 0)` and are excluded from the geographic density plot as likely placeholder coordinates.
+- Repeated restaurant names are used as a practical chain proxy; name matches do not establish common ownership.
+- Average cost data uses multiple currencies and is not compared as a single normalized monetary value.
+
+## Requirements
+
+Python, pandas, matplotlib, and Jupyter are listed in [requirements.txt](requirements.txt).
+
+Internship organization: Cognifyz Technologies.
