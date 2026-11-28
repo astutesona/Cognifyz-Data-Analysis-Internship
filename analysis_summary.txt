@@ -22,7 +22,7 @@ Highest-vote restaurant: Toit, Bangalore (10,934 votes)
 Pearson correlation of votes and rating among rated restaurants: 0.409
 Table booking rises from 0.02% in price range 1 to 46.76% in price range 4.
 Online delivery does not increase with price; the price range 4 rate is 9.04%.
-Customer review text is absent, so review keywords and review-length analysis cannot be computed.
+Customer review text is absent; the Level 3 report uses Rating text categories only as an explicit sentiment proxy (Good/Very Good/Excellent: 47.01% of rated rows; Poor: 2.51%). Review keywords and review-length analysis remain unavailable.
 
 LIMITATIONS
 497 records at coordinates (0, 0) are excluded from the geographic density plot.

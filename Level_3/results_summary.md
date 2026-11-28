@@ -6,7 +6,20 @@ Dataset rows analyzed: **9,551**.
 
 **Source limitation:** Not computable from this dataset: it contains no customer review or comment text column. The `Rating text` field contains categorical labels such as Average and Excellent, not review text, so positive/negative keywords, average review length, and review-length/rating relationship cannot be calculated without another source.
 
-No keywords, review lengths, or review-length/rating relationship are reported because they cannot be calculated from the supplied data without fabricating review content.
+As a clearly limited proxy, the rating categories classify **3,480** restaurants as positive labels (47.01% of rated category entries) and **186** as negative labels (2.51%). The most common positive label is **Good**; the negative label is **Poor**.
+
+| Rating category | category interpretation | restaurants | share of dataset (%) |
+| --- | --- | --- | --- |
+| Average | Neutral category proxy | 3737 | 39.13 |
+| Not rated | Unrated | 2148 | 22.49 |
+| Good | Positive category proxy | 2100 | 21.99 |
+| Very Good | Positive category proxy | 1079 | 11.3 |
+| Excellent | Positive category proxy | 301 | 3.15 |
+| Poor | Negative category proxy | 186 | 1.95 |
+
+![Rating text category proxy](../charts/level_3/rating_text_proxy.png)
+
+These are category counts, not positive/negative review keywords. Average review length and the relationship between review length and rating remain unavailable because the source has no written reviews.
 
 ## Task 2 — Votes analysis
 

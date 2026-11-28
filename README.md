@@ -52,7 +52,7 @@ Results: [Level 3 report](Level_3/results_summary.md). Charts are generated unde
 
 ## Data limitations and interpretation
 
-- The supplied CSV contains no written review/comment column. `Rating text` is a category (for example, Average or Excellent), not a customer review, so Level 3 Task 1's keyword and review-length analyses cannot be calculated from this source. The report states this explicitly rather than substituting category labels for review text.
+- The supplied CSV contains no written review/comment column. Level 3 Task 1 therefore reports a clearly labeled `Rating text` category proxy for positive/negative distribution, but does not present it as review keywords. Actual keyword extraction, review lengths, and the review-length/rating relationship require written review data.
 - An aggregate rating of zero means “Not rated” and is excluded from rated-only averages and correlations.
 - 497 records have coordinates `(0, 0)` and are excluded from the geographic density plot as likely placeholder coordinates.
 - Repeated restaurant names are used as a practical chain proxy; name matches do not establish common ownership.

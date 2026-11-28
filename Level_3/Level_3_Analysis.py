@@ -83,6 +83,76 @@ def analyze(data):
             "Excellent, not review text, so positive/negative keywords, average review length, "
             "and review-length/rating relationship cannot be calculated without another source."
         )
+    positive_count = 0
+    negative_count = 0
+    positive_pct = 0.0
+    negative_pct = 0.0
+    positive_category = "Unavailable"
+    negative_category = "Unavailable"
+    rating_text_table = "Rating text category proxy is unavailable in this dataset."
+    rating_text_chart = ""
+    if "Rating text" in data.columns:
+        sentiment_labels = {
+            "Poor": "Negative category proxy",
+            "Average": "Neutral category proxy",
+            "Good": "Positive category proxy",
+            "Very Good": "Positive category proxy",
+            "Excellent": "Positive category proxy",
+            "Not rated": "Unrated",
+        }
+        rating_text = data["Rating text"].fillna("Missing").astype(str)
+        rating_text_counts = (
+            rating_text.value_counts()
+            .rename_axis("Rating category")
+            .rename("restaurants")
+            .reset_index()
+        )
+        rating_text_counts["category interpretation"] = (
+            rating_text_counts["Rating category"]
+            .map(sentiment_labels)
+            .fillna("Unclassified")
+        )
+        rating_text_counts["share of dataset (%)"] = (
+            rating_text_counts["restaurants"] / len(data) * 100
+        ).round(2)
+        rating_text_counts = rating_text_counts[
+            [
+                "Rating category",
+                "category interpretation",
+                "restaurants",
+                "share of dataset (%)",
+            ]
+        ]
+        rated_category_count = int(rating_text.isin(sentiment_labels).sum() - rating_text.eq("Not rated").sum())
+        positive_count = int(rating_text.isin(["Good", "Very Good", "Excellent"]).sum())
+        negative_count = int(rating_text.eq("Poor").sum())
+        positive_label_counts = rating_text.loc[
+            rating_text.isin(["Good", "Very Good", "Excellent"])
+        ].value_counts()
+        positive_category = (
+            positive_label_counts.idxmax()
+            if not positive_label_counts.empty
+            else "No positive category present"
+        )
+        negative_category = "Poor" if negative_count else "No negative category present"
+        positive_pct = positive_count / rated_category_count * 100 if rated_category_count else 0
+        negative_pct = negative_count / rated_category_count * 100 if rated_category_count else 0
+        rating_text_table = markdown_table(rating_text_counts)
+
+        figure, axis = plt.subplots(figsize=(9, 5))
+        ordered_counts = rating_text.value_counts().reindex(
+            ["Not rated", "Poor", "Average", "Good", "Very Good", "Excellent"],
+            fill_value=0,
+        )
+        ordered_counts.plot(kind="bar", color="#6C8EAD", ax=axis)
+        axis.set_title("Rating Text Categories (sentiment proxy, not review text)")
+        axis.set_xlabel("Rating category")
+        axis.set_ylabel("Restaurants")
+        axis.tick_params(axis="x", rotation=20)
+        save_chart(figure, CHART_PATH / "rating_text_proxy.png")
+        rating_text_chart = (
+            "![Rating text category proxy](../charts/level_3/rating_text_proxy.png)"
+        )
 
     # Task 2: vote extremes and vote/rating association.
     max_votes = int(data["Votes"].max())
@@ -179,7 +249,13 @@ Dataset rows analyzed: **{len(data):,}**.
 
 **Source limitation:** {review_note}
 
-No keywords, review lengths, or review-length/rating relationship are reported because they cannot be calculated from the supplied data without fabricating review content.
+As a clearly limited proxy, the rating categories classify **{positive_count:,}** restaurants as positive labels ({positive_pct:.2f}% of rated category entries) and **{negative_count:,}** as negative labels ({negative_pct:.2f}%). The most common positive label is **{positive_category}**; the negative label is **{negative_category}**.
+
+{rating_text_table}
+
+{rating_text_chart}
+
+These are category counts, not positive/negative review keywords. Average review length and the relationship between review length and rating remain unavailable because the source has no written reviews.
 
 ## Task 2 — Votes analysis
 
